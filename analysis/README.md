@@ -39,13 +39,14 @@ The HTML for the report is maintained as Jinja2 templates, separate from the Pyt
 ### Author's Notes (`analysis/author_notes.yaml`)
 
 The report includes "Author's take" callout boxes where you can add personal
-commentary.  These are **not** hard-coded in the templates — they're loaded
-from an external YAML file that is git-ignored so your notes stay local.
+commentary. These are **not** hard-coded in the templates — they're loaded
+from an external YAML file. The repository tracks the finalized notes so they
+are included reproducibly in the published portfolio report.
 
 | File | Committed? | Purpose |
 |---|---|---|
 | `author_notes.example.yaml` | Yes | Documents the expected schema with placeholder text. |
-| `author_notes.yaml` | No (`.gitignore`d) | Your working copy — fill in real observations here. |
+| `author_notes.yaml` | Yes | The finalized observations included in the portfolio report. |
 
 **Getting started:**
 
@@ -61,7 +62,8 @@ Then edit `author_notes.yaml` with your observations.  The keys are:
 - `per_language.<lang>` — per-language notes (`cpp`, `go`, `java`, `python`, `rust`)
 
 If the file is missing or a key is absent, the template renders built-in
-placeholder text automatically — the report always builds successfully.
+placeholder text automatically. Before publishing, rebuild the report and
+verify that all placeholder text is gone.
 
 ## Outputs
 

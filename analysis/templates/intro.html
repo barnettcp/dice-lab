@@ -16,10 +16,13 @@ dice-rolling simulation is implemented in multiple languages:
 </ul>
 <p>
 
-Each language was tasked to run several sized workloads (number of 6-sided dice rolls per simulation),
-and data was stored to measure how fast my home computer could run each implementation.
-The initial implementation does not include containerization, but I plan to explore Docker in the future for
-others to run and compare against these results. Other languages may also be implemented in the future.
+Each language was tasked with several workload sizes, defined by the number of 6-sided dice rolls
+per simulation. Timing data was collected to compare how quickly the implementations performed on
+my home computer. Docker now provides the recommended reproducible workflow: the included image
+compiles the C++, Rust, Go, and Java implementations, runs the benchmarks, and generates the analysis
+outputs. Results still depend on the host machine running the container, but the project environment
+and commands are standardized so others can reproduce the process and compare their own results.
+Other languages may also be implemented in the future.
 
 </p>
 
@@ -39,7 +42,7 @@ so you can hover for details, zoom into regions, and toggle traces on
 and off via the legend.  Several sections include dropdowns to switch
 between workloads or languages.  I&rsquo;ve also included my own
 commentary throughout &mdash; look for the blue &ldquo;Author&rsquo;s
-take&rdquo; boxes. The a code that generates this report is available to explore on my 
+take&rdquo; boxes. The code that generates this report is available to explore on
 <a href="https://github.com/barnettcp/dice-lab" target="_blank" rel="noopener">GitHub</a>.
 </p>
 
@@ -53,14 +56,14 @@ take&rdquo; boxes. The a code that generates this report is available to explore
 
 <div class="disclaimer">
   <strong>&#9888; A note on AI assistance.</strong>
-  The code that generated this report and much of this project (implementations, documentation, 
+  The code that generated this report and much of this project (implementations, documentation,
   data capture, data analysis, and presentation) was written with the help
-  of an AI coding assistant (GitHub Copilot inside of VS Code). Much of the verbiage was edited by
-  me personally, but was originally placed there using Github Copilot.
-  The benchmark data itself is real, measured on my machine, and the interpretive prose is my own
-  (except where marked as a placeholder). I could not have done this in the same amount of time
-  without the use of AI, but this project was assembled at my thoughtful direction. This kind of 
-  development is a personal and professional learning goal, and the intent is to create software 
-  that is neatly implemented, well documented, and presented in an engaging fashion. 
+  of an AI coding assistant (GitHub Copilot in VS Code). Much of the prose was edited by
+  me personally, but was initially drafted with GitHub Copilot.
+  The benchmark data itself is real, measured on my machine, and the interpretive prose is my own.
+  I could not have done this in the same amount of time
+  without the use of AI, but this project was assembled at my thoughtful direction. This kind of
+  development is a personal and professional learning goal, and the intent is to create software
+  that is neatly implemented, well documented, and presented in an engaging fashion.
 </div>
 </section>

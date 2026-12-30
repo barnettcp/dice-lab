@@ -53,9 +53,6 @@ Thumbs.db
 .env.local
 .env.*.local
 
-# Author notes (personal commentary, not committed)
-analysis/author_notes.yaml
-
 # Ignore shared-data generated files
 shared-data/*.csv
 shared-data/*.tsv
@@ -69,10 +66,11 @@ reports/*.html
 docker-output/
 
 
-# Itnore Jupyter Notebooks, used for prototyping and exploration, but not intended for version control
+# Ignore Jupyter Notebooks, which are used for prototyping and exploration
 *.ipynb
 
-# Ignore generated benchmark result files (commit curated snapshots intentionally)
+# Ignore generated benchmark results except for the curated report used by the portfolio
 benchmarks/results/*.json
+!benchmarks/results/benchmark_report.json
 benchmarks/results/*.csv
 benchmarks/results/*.tsv
