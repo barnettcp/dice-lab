@@ -4,6 +4,16 @@ DiceLab is a multi-language dice simulation and benchmarking project.
 
 The same core behavior is implemented in multiple languages so results can be compared fairly for learning and portfolio analysis.
 
+## Portfolio Report
+
+[View the interactive DiceLab benchmark report](https://barnettcp.github.io/dice-lab/)
+
+The published report corresponds to the
+[`v1.0.0` release](https://github.com/barnettcp/dice-lab/releases/tag/v1.0.0).
+The benchmark results are specific to the documented hardware and software
+environment, and should be interpreted as a reproducible comparison rather
+than a universal ranking.
+
 ## Repository Goals
 
 - Learn language/tooling differences through one shared problem.
