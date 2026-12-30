@@ -1,0 +1,76 @@
+# Author's notes for the DiceLab benchmark report.
+#
+# This file is .gitignore'd — your personal commentary stays local.
+# See author_notes.example.yaml for the expected schema.
+
+intro: >
+  Welcome! The primary goal for me here was learning and experience, across several domains
+  ranging from documentation to execution, performance, and presentation. Dice are familiar and
+  provide a simple simulation to implement and track. Most of the documentation and
+  implementation code was written using GitHub Copilot in VS Code, at my direction. Most
+  data visualizations below were built by me in a Jupyter notebook. This project taught me a lot,
+  from how to use an LLM to build quality code, performance gains when running in a container,
+  certain language-specific traits such as Java's warm-up time, the benefits of building something
+  to be called from the command line, and many more. I hope you find the report interesting, and that
+  you are interested enough in cloning the repository and running this on your own machine.
+
+batch: >
+  Overall batch timing was reasonably consistent across runs, with some outliers. The outliers seem
+  to occur in a tight grouping around the middle of the process. While I don't know the exact cause,
+  my guess is that there was background activity on my home machine, which hosts the
+  container. The container itself is running on a single core, so any background activity that increases
+  CPU usage could impact the timing results.
+
+cross_language: >
+  I had always heard that "Python is slow," and this project helped me understand why that is a common
+  perception. Java is slowest at the smaller workloads, but Python catches up somewhere between 10k
+  and 100k rolls. Java's timing was consistent for nearly all workloads. Python was consistently slow,
+  with low CV across all workloads. I was quite surprised to see such high CV for the 100-roll
+  workloads in C++. Lastly, in the first chart (Mean Roll Time by Workload Size), hiding Java and
+  Python makes the scaling trend easier to see across the three compiled languages (C++, Go, and Rust).
+
+per_language:
+  cpp: >
+    C++ showed high CV for the smallest workload of 100 rolls, but perhaps that is because the
+    elapsed times are so short. Perhaps this workload's timing relates more to overhead or initialization
+    costs than to the actual computation of the rolls. C++ has the smallest growth factor among the
+    compiled languages, at just 3.5x from 100 rolls to 1M rolls.
+  go: >
+    Go, like C++, is extremely fast and compiled. In some ways, the results are uneventful: more work takes
+    a bit more time. The growth factor is slightly higher than with C++, at 3.9x from 100 rolls to 1M rolls,
+    but with an average CV of just 8.5% across all workloads, its performance is a bit more predictable.
+    There is a small cluster of batches in the 1M-roll workload at around 8.5ms, compared with the
+    average of 5.5ms.
+  java: >
+    In my opinion, Java's data is the most interesting of all five languages. It has just a 1.1x growth
+    factor from 100 rolls to 1M rolls, while its average CV across workloads is 13.5%. Most interesting is
+    the bimodal timing distribution, which appears consistently across workloads. It was the motivation for
+    the Trial Sequence by Workload chart, and runs seem to oscillate regularly between slower and faster
+    timings. Although I do not want to dwell on this observation, I expect to research it further.
+  python: >
+    Python is the language I use most in my professional life as a data scientist. My limited experience
+    with other languages made its relative slowness across all workloads somewhat surprising. At 1M rolls,
+    Python took 78.1x longer than C++ (333.8ms vs. 4.3ms). This is still fast, but at scale it is easy to see
+    why machine learning engineer (MLE) roles exist in many organizations. Python is great for exploratory
+    data analysis and model development, but when speed matters, inference may be better implemented in a
+    faster language such as C++ or Rust. Despite Python's speed disadvantage, its performance was quite
+    consistent: its 4.2% average CV across all workloads was the lowest of all the languages tested.
+  rust: >
+    When looking at Rust, the natural comparison is with C++. Rust is slightly faster on average for the small
+    100-roll workload (0.8ms vs. 1.2ms) and slightly slower for the 1M-roll workload (4.4ms vs. 4.3ms).
+    The performance is consistent with a 7.9% average CV across all workloads. I am a little surprised by
+    a small group of batches in the 1M-roll workload that seem to cluster right around 4.6ms, but otherwise
+    the distributions look quite smooth.
+
+
+methodology:
+  The languages implemented were chosen mostly out of personal interest. Professionally I work
+  with Python, but do not consider myself a programmer or software engineer because there are many
+  details I do not yet understand. I am also interested in game development, and built the first
+  version of this in C++ out of curiosity, as it is a language widely used in game engines. Rust
+  was included because of its rising popularity and speed. Java has its place in Android and
+  enterprise software and is also the language used to write Minecraft. Lastly, Go
+  was included because I had barely heard of it and wanted to see how well I could
+  implement something simple using an LLM to code it to spec. These implementations are interesting
+  to analyze, but also serve as a good example of how a well-specified project, even if trivial in purpose,
+  would be built in each language.
